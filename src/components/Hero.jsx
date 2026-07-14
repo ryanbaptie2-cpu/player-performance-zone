@@ -61,8 +61,13 @@ export default function Hero() {
           <div className="aspect-[4/5] rounded-3xl overflow-hidden border border-slate-800">
             <img
               src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&q=80&w=1200"
-              alt="Football player training"
+              alt="Football player training on a pitch"
               className="w-full h-full object-cover"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              width="1200"
+              height="1500"
             />
           </div>
         </div>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { bookingSessionTypes, contact } from "../data/content";
+import { bookingSessionTypes, contact, buildWhatsappHref } from "../data/content";
 
 const initialForm = {
   sessionType: bookingSessionTypes[0],
@@ -18,11 +18,8 @@ export default function Booking() {
     setForm((prev) => ({ ...prev, [field]: value }));
   }
 
-  function handleSubmit(e) {
-    e.preventDefault();
-
-    const subject = `Booking Request — ${form.sessionType}`;
-    const body = [
+  function summaryLines() {
+    return [
       `Session type: ${form.sessionType}`,
       `Name: ${form.name}`,
       `Email: ${form.email}`,
@@ -30,7 +27,14 @@ export default function Booking() {
       `Preferred day/time: ${form.preferredTime}`,
       "",
       form.message,
-    ].join("\n");
+    ];
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    const subject = `Booking Request — ${form.sessionType}`;
+    const body = summaryLines().join("\n");
 
     const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(
       subject
@@ -39,6 +43,10 @@ export default function Booking() {
     window.location.href = mailto;
     setSent(true);
   }
+
+  const whatsappHref = buildWhatsappHref(
+    ["Hi, I'd like to book a session.", ...summaryLines()].join("\n")
+  );
 
   return (
     <section id="book" className="py-16 border-t border-slate-800">
@@ -113,12 +121,22 @@ export default function Booking() {
             />
           </div>
 
-          <button
-            type="submit"
-            className="bg-lime-400 text-slate-950 text-xs uppercase font-black tracking-[0.2em] px-7 py-4 rounded-full hover:bg-lime-300 transition-colors self-start"
-          >
-            Request Booking
-          </button>
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="submit"
+              className="bg-lime-400 text-slate-950 text-xs uppercase font-black tracking-[0.2em] px-7 py-4 rounded-full hover:bg-lime-300 transition-colors"
+            >
+              Request Booking (Email)
+            </button>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noreferrer"
+              className="text-xs uppercase font-black tracking-[0.2em] text-white border border-slate-700 px-7 py-4 rounded-full hover:border-slate-500 transition-colors text-center"
+            >
+              Send Via WhatsApp
+            </a>
+          </div>
 
           {sent && (
             <p className="text-lime-400 text-sm">

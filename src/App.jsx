@@ -7,6 +7,8 @@ import Locations from "./components/Locations";
 import Pricing from "./components/Pricing";
 import Booking from "./components/Booking";
 import ShareFooter from "./components/ShareFooter";
+import Reveal from "./components/Reveal";
+import StickyMobileCTA from "./components/StickyMobileCTA";
 
 export default function App() {
   return (
@@ -14,14 +16,27 @@ export default function App() {
       <Nav />
       <main className="max-w-6xl mx-auto">
         <Hero />
-        <Sessions />
-        <ComingSoon />
-        <Pillars />
-        <Locations />
-        <Pricing />
-        <Booking />
+        <Reveal>
+          <Sessions />
+        </Reveal>
+        <Reveal>
+          <ComingSoon />
+        </Reveal>
+        <Reveal>
+          <Pillars />
+        </Reveal>
+        <Reveal>
+          <Locations />
+        </Reveal>
+        <Reveal>
+          <Pricing />
+        </Reveal>
+        <Reveal>
+          <Booking />
+        </Reveal>
       </main>
       <ShareFooter />
+      <StickyMobileCTA />
     </div>
   );
 }

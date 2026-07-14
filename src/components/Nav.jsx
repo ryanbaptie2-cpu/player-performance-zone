@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const links = [
   { label: "Our Pillars", href: "#pillars" },
@@ -8,6 +8,24 @@ const links = [
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
+
+  useEffect(() => {
+    const sections = links
+      .map((link) => document.querySelector(link.href))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((entry) => entry.isIntersecting);
+        if (visible) setActive(`#${visible.target.id}`);
+      },
+      { rootMargin: "-100px 0px -70% 0px" }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-xl border-b border-slate-800">
@@ -21,7 +39,10 @@ export default function Nav() {
             <a
               key={link.href}
               href={link.href}
-              className="text-[11px] uppercase font-bold tracking-[0.2em] text-slate-400 hover:text-white transition-colors"
+              aria-current={active === link.href ? "true" : undefined}
+              className={`text-[11px] uppercase font-bold tracking-[0.2em] transition-colors ${
+                active === link.href ? "text-lime-400" : "text-slate-400 hover:text-white"
+              }`}
             >
               {link.label}
             </a>
@@ -37,6 +58,7 @@ export default function Nav() {
         <button
           className="md:hidden text-white p-2"
           aria-label="Toggle menu"
+          aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >
           <span className="block w-6 h-0.5 bg-white mb-1.5" />
@@ -52,7 +74,9 @@ export default function Nav() {
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="text-xs uppercase font-bold tracking-[0.2em] text-slate-400"
+              className={`text-xs uppercase font-bold tracking-[0.2em] ${
+                active === link.href ? "text-lime-400" : "text-slate-400"
+              }`}
             >
               {link.label}
             </a>

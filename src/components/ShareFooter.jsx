@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { contact } from "../data/content";
+import { contact, buildWhatsappHref } from "../data/content";
 
 export default function ShareFooter() {
   const [copied, setCopied] = useState(false);
@@ -62,6 +62,14 @@ export default function ShareFooter() {
             className="hover:text-white transition-colors"
           >
             {contact.handle}
+          </a>
+          <a
+            href={buildWhatsappHref("Hi! I'd like to enquire about a session.")}
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-white transition-colors"
+          >
+            WhatsApp
           </a>
           <a href={contact.phoneHref} className="hover:text-white transition-colors">
             {contact.phone}

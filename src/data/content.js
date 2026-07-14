@@ -100,4 +100,10 @@ export const contact = {
   phoneHref: "tel:+447535874841",
   email: "ryanbaptie2@gmail.com",
   handle: "@playerperformancezone",
+  whatsappNumber: "447535874841",
 };
+
+export function buildWhatsappHref(message) {
+  const base = `https://wa.me/${contact.whatsappNumber}`;
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+}
