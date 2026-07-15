@@ -93,7 +93,12 @@ export const packages = [
   },
 ];
 
-export const bookingSessionTypes = ["1-2-1 Session", "Small Group", "Block Booking (1-2-1)"];
+export const bookingSessionTypes = [
+  "1-2-1 Session",
+  "Small Group",
+  "Block Booking (1-2-1)",
+  "Conditioning Programme Enquiry",
+];
 
 export const contact = {
   phone: "07535874841",
