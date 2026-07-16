@@ -22,6 +22,13 @@ export const sessionTypes = [
     title: "Small Group Sessions",
     description: "Small Group Sessions are available for groups of similar age and ability level",
   },
+  {
+    number: "03",
+    tag: "Clubs",
+    tagline: "Ongoing Contracts",
+    title: "Team / Club Coaching",
+    description: "Structured coaching for grassroots teams and clubs looking to add regular training sessions",
+  },
 ];
 
 export const availability = [
@@ -98,6 +105,7 @@ export const bookingSessionTypes = [
   "Small Group",
   "Block Booking (1-2-1)",
   "Conditioning Programme Enquiry",
+  "Team / Club Coaching Enquiry",
 ];
 
 export const contact = {
